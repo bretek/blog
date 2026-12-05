@@ -9,19 +9,26 @@ pagination.pagerSize = 10
   dateformNum     = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04"
 
-  # Subtitle for home
-  homeSubtitle = "This is my blog"
+  homeSubtitle = "Contact Me"
 
-  # Set disableReadOtherPosts to true in order to hide the links to other posts.
   disableReadOtherPosts = false
 
-  # Enable sharing buttons, if you like
   enableSharingButtons = true
 
-  # Metadata mostly used in document's head
+  enableThemeToggle = true
+
   description = "My new homepage or blog"
   keywords = "homepage, blog"
   images = [""]
+
+  [params.author]
+    name = "Joseph Madden"
+
+  [params.footer]
+    trademark = "2026"
+    author = true
+    copyright = true
+    rss = true
 
 [taxonomies]
     category = "blog"
@@ -30,7 +37,7 @@ pagination.pagerSize = 10
 
 [languages]
   [languages.en]
-    title = "Bretek"
+    title = "Joseph Madden"
     keywords = ""
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
     readOtherPosts = "Read other posts"
@@ -41,13 +48,28 @@ pagination.pagerSize = 10
     [languages.en.params.logo]
       logoText = "bretek"
       logoHomeLink = "/"
-    # or
-    #
-    # path = "/img/your-example-logo.svg"
-    # alt = "Your example logo alt text"
+      logoCursorColor = "#3A73F0"
+      alt = "bretek"
 
-  # And you can even create generic menu
-  [[menu.main]]
-    identifier = "blog"
-    name       = "Blog"
-    url        = "/posts"
+  [menu]
+    [[menu.main]]
+      identifier = "about"
+      name       = "About"
+      url        = "/about"
+    [[menu.main]]
+      identifier = "posts"
+      name       = "Posts"
+      url        = "/posts"
+
+  # Social icons
+  [[params.social]]
+    name = "email"
+    url  = "mailto:josephmadden999@gmail.com"
+
+  [[params.social]]
+    name = "github"
+    url  = "https://github.com/bretek"
+
+  [[params.social]]
+    name = "linkedin"
+    url  = "https://www.linkedin.com/in/joseph-madden-56310227b"
