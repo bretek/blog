@@ -1,4 +1,3 @@
-baseURL = "localhost"
 languageCode = "en-gb"
 theme = "hello-friend-ng"
 pagination.pagerSize = 10
