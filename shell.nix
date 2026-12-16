@@ -5,6 +5,7 @@ in
 pkgs.mkShell {
   packages = with pkgs; [
     act
+    dart-sass
     hugo
   ];
 }
