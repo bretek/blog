@@ -28,6 +28,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          token: ${{ secrets.THEME_SUBMODULE_ACCESS }}
 
       - uses: opentofu/setup-opentofu@v2
         with:
