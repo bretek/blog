@@ -1,0 +1,135 @@
+---
+title: "Nix Shells and Direnv"
+date: 2026-05-28T23:10:58+01:00
+draft: true
+toc: false
+images:
+tags:
+  - nix
+  - devops
+---
+
+Intro, talk about problems with non reproducible dev environments. End with leading question about a better approach.
+
+Introducing, Direnv + shell.nix + npins. Brief summary of the benefits.
+
+Explanation of shell.nix.
+Example with code
+```nix
+let
+  sources = import ./npins;
+  pkgs = import sources.nixpkgs { };
+in
+pkgs.mkShell {
+  packages = with pkgs; [
+    act
+    npins
+  ];
+}
+```
+
+Explanation of npins.
+Snippet of generated json
+```json
+{
+  "pins": {
+    "agenix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ryantm",
+        "repo": "agenix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "b027ee29d959fda4b60b57566d64c98a202e0feb",
+      "url": "https://github.com/ryantm/agenix/archive/b027ee29d959fda4b60b57566d64c98a202e0feb.tar.gz",
+      "hash": "sha256-9VnK6Oqai65puVJ4WYtCTvlJeXxMzAp/69HhQuTdl/I="
+    },
+    "base16-schemes": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "tinted-theming",
+        "repo": "base16-schemes"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "2b6f2d0677216ddda50c9cabd6ee70fae4665f81",
+      "url": "https://github.com/tinted-theming/base16-schemes/archive/2b6f2d0677216ddda50c9cabd6ee70fae4665f81.tar.gz",
+      "hash": "sha256-VTczZi1C4WSzejpTFbneMonAdarRLtDnFehVxWs6ad0="
+    },
+    "home-manager": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "home-manager"
+      },
+      "branch": "release-26.05",
+      "submodules": false,
+      "revision": "af2beae5f0fae0a4310cc0e6aef2572f56090353",
+      "url": "https://github.com/nix-community/home-manager/archive/af2beae5f0fae0a4310cc0e6aef2572f56090353.tar.gz",
+      "hash": "sha256-ESQnuNHEDChsB4IxoLRhscVahqkDWkTb+qdIz8euYt4="
+    },
+    "lanzaboote": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "lanzaboote"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.1.0",
+      "revision": "7c9a54a7f87b4539ddbd8bda09a8a5f5f9361aa9",
+      "url": "https://api.github.com/repos/nix-community/lanzaboote/tarball/refs/tags/v1.1.0",
+      "hash": "sha256-hqijVSEETttmo8Okql9/LG0Ua34hdciKW1a5zzlj8mU="
+    },
+    "nix-colors": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Misterio77",
+        "repo": "nix-colors"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "b01f024090d2c4fc3152cd0cf12027a7b8453ba1",
+      "url": "https://github.com/Misterio77/nix-colors/archive/b01f024090d2c4fc3152cd0cf12027a7b8453ba1.tar.gz",
+      "hash": "sha256-hTfge2J2W+42SZ7VHXkf4kjU+qzFqPeC9k66jAUBMHk="
+    },
+    "nixpkgs": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NixOS",
+        "repo": "nixpkgs"
+      },
+      "branch": "nixos-26.05",
+      "submodules": false,
+      "revision": "a50de1b7d8a586adc18d2395c19de7d6058e6030",
+      "url": "https://github.com/NixOS/nixpkgs/archive/a50de1b7d8a586adc18d2395c19de7d6058e6030.tar.gz",
+      "hash": "sha256-uslt2pqShTIXDdAHRHv2QkYLsVdY8Oqwz0EA48/RSM8="
+    },
+    "nixvim": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "nixvim"
+      },
+      "branch": "nixos-26.05",
+      "submodules": false,
+      "revision": "68c2edd2787f055d9c306bcfe726f3b8f11b9441",
+      "url": "https://github.com/nix-community/nixvim/archive/68c2edd2787f055d9c306bcfe726f3b8f11b9441.tar.gz",
+      "hash": "sha256-i8v07Plhfpx/nVFMvnMSC6P05RQ43mbLQsS5grni4Vk="
+    }
+  },
+  "version": 7
+}
+```
+
+Explanation of direnv.

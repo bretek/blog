@@ -1,0 +1,64 @@
+name: Deploy dev
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  TF_HTTP_USERNAME: ${{ vars.TF_STATE_USERNAME }}
+  TF_HTTP_PASSWORD: ${{ secrets.TF_STATE_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_wrapper: false
+
+      - name: Deploy infrastructure
+        working-directory: infra
+        run: |
+          tofu init -input=false -backend-config=env/dev.backend.hcl
+          tofu plan -input=false -var-file=env/dev.tfvars -out=dev.tfplan
+          tofu apply -input=false dev.tfplan
+
+      - name: Read site URL
+        id: tf
+        working-directory: infra
+        run: echo "url=$(tofu output -raw site_url)" >> "$GITHUB_OUTPUT"
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.0"
+          extended: true
+
+      - name: Build site
+        run: hugo --environment development --baseURL "${{ steps.tf.outputs.url }}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy site
+        run: |
+          SWA_CLI_DEPLOYMENT_TOKEN="$(tofu -chdir=infra output -raw api_key)"
+          export SWA_CLI_DEPLOYMENT_TOKEN
+          npx --yes @azure/static-web-apps-cli@2 deploy ./public --env production
