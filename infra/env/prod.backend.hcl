@@ -1,0 +1,5 @@
+address        = "https://gitea.bretek.duckdns.org/api/packages/bretek/terraform/state/blog-prod"
+lock_address   = "https://gitea.bretek.duckdns.org/api/packages/bretek/terraform/state/blog-prod/lock"
+unlock_address = "https://gitea.bretek.duckdns.org/api/packages/bretek/terraform/state/blog-prod/lock"
+lock_method    = "POST"
+unlock_method  = "DELETE"
