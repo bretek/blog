@@ -19,6 +19,7 @@ env:
   ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TF_HTTP_USERNAME: ${{ vars.TF_STATE_USERNAME }}
   TF_HTTP_PASSWORD: ${{ secrets.TF_STATE_TOKEN }}
+  TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
 jobs:
   deploy:
