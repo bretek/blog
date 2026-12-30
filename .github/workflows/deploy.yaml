@@ -62,6 +62,19 @@ jobs:
         working-directory: blog
         run: hugo --buildDrafts --buildFuture --environment development --baseURL "${{ steps.tf.outputs.url }}"
 
+      - name: Create Azure Static Web Apps config
+        run: |
+          cat << 'EOF' > staticwebapp.config.json
+          {
+            "responseOverrides": {
+              "404": {
+                "rewrite": "/404.html",
+                "statusCode": 404
+              }
+            }
+          }
+          EOF
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
