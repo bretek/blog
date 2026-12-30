@@ -52,6 +52,7 @@ jobs:
           extended: false
 
       - name: Build site
+        working-directory: blog
         run: hugo --environment development --baseURL "${{ steps.tf.outputs.url }}"
 
       - uses: actions/setup-node@v4
