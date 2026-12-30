@@ -1,6 +1,7 @@
 languageCode = "en-gb"
 theme = "hello-friend-ng"
 pagination.pagerSize = 10
+enableRobotsTXT = true
 
 [params]
   dateform = "Jan 2, 2006"
