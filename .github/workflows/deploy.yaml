@@ -70,4 +70,4 @@ jobs:
         run: |
           SWA_CLI_DEPLOYMENT_TOKEN="$(tofu -chdir=infra output -raw blog_api_key)"
           export SWA_CLI_DEPLOYMENT_TOKEN
-          npx --yes @azure/static-web-apps-cli@2 deploy ./public --env production
+          npx --yes @azure/static-web-apps-cli@2 deploy ./blog/public --env production
