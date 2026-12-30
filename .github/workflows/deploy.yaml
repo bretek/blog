@@ -51,6 +51,13 @@ jobs:
           hugo-version: "0.170.0"
           extended: false
 
+      - name: Install Dart Sass
+        env:
+          DART_SASS_VERSION: "1.108.2"
+        run: |
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+
       - name: Build site
         working-directory: blog
         run: hugo --environment development --baseURL "${{ steps.tf.outputs.url }}"
