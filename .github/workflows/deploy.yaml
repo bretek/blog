@@ -60,7 +60,7 @@ jobs:
 
       - name: Build site
         working-directory: blog
-        run: hugo --environment development --baseURL "${{ steps.tf.outputs.url }}"
+        run: hugo --buildDrafts --buildFuture --environment development --baseURL "${{ steps.tf.outputs.url }}"
 
       - uses: actions/setup-node@v4
         with:
