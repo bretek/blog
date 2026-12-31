@@ -21,7 +21,12 @@ env:
   TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yaml
+    secrets: inherit
+
   deploy:
+    needs: ci
     runs-on: ubuntu-latest
     environment: prod
     steps:
