@@ -1,4 +1,4 @@
-name: Deploy dev
+name: Deploy
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-dev
+  group: deploy-prod
   cancel-in-progress: false
 
 env:
@@ -23,6 +23,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: prod
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,9 +37,9 @@ jobs:
         working-directory: infra
         run: |
           nix-shell ../shell.nix --run '
-            tofu init -input=false -backend-config=env/dev.backend.hcl
-            tofu plan -input=false -var-file=env/prod.tfvars -out=dev.tfplan
-            tofu apply -input=false dev.tfplan
+            tofu init -input=false -backend-config=env/prod.backend.hcl
+            tofu plan -input=false -var-file=env/prod.tfvars -out=prod.tfplan
+            tofu apply -input=false prod.tfplan
           '
 
       - name: Read site URL
@@ -47,7 +48,7 @@ jobs:
         run: echo "url=$(nix-shell ../shell.nix --run 'tofu output -raw site_url')" >> "$GITHUB_OUTPUT"
 
       - name: Build site
-        run: nix-shell shell.nix --run 'hugo --source blog --buildDrafts --buildFuture --environment development --baseURL "${{ steps.tf.outputs.url }}"'
+        run: nix-shell shell.nix --run 'hugo --source blog --environment production --baseURL "${{ steps.tf.outputs.url }}"'
 
       - name: Create Azure Static Web Apps config
         run: |
