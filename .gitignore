@@ -22,7 +22,7 @@ crash.*.log
 # Exception for infra envs, as these are known to not be sensitive.
 *.tfvars
 *.tfvars.json
-!infra/env/dev.tfvars
+!infra/env/*.tfvars
 
 # Ignore override files as they are usually used to override resources locally and so
 # are not checked in
