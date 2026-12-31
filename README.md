@@ -48,4 +48,4 @@ Pushing to `main` runs the CI then deployment, which:
 
 ## Live site
 
-The production site deployment can be found at [example.com](https://www.example.com).
+The production site deployment can be found at [bretek.dev](https://bretek.dev).
