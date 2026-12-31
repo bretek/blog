@@ -30,37 +30,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.THEME_SUBMODULE_ACCESS }}
 
-      - uses: opentofu/setup-opentofu@v2
-        with:
-          tofu_wrapper: false
+      - uses: cachix/install-nix-action@v32
 
       - name: Deploy infrastructure
         working-directory: infra
         run: |
-          tofu init -input=false -backend-config=env/dev.backend.hcl
-          tofu plan -input=false -var-file=env/dev.tfvars -out=dev.tfplan
-          tofu apply -input=false dev.tfplan
+          nix-shell ../shell.nix --run '
+            tofu init -input=false -backend-config=env/dev.backend.hcl
+            tofu plan -input=false -var-file=env/prod.tfvars -out=dev.tfplan
+            tofu apply -input=false dev.tfplan
+          '
 
       - name: Read site URL
         id: tf
         working-directory: infra
-        run: echo "url=$(tofu output -raw site_url)" >> "$GITHUB_OUTPUT"
-
-      - uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "0.170.0"
-          extended: false
-
-      - name: Install Dart Sass
-        env:
-          DART_SASS_VERSION: "1.108.2"
-        run: |
-          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+        run: echo "url=$(nix-shell ../shell.nix --run 'tofu output -raw site_url')" >> "$GITHUB_OUTPUT"
 
       - name: Build site
-        working-directory: blog
-        run: hugo --buildDrafts --buildFuture --environment development --baseURL "${{ steps.tf.outputs.url }}"
+        run: nix-shell shell.nix --run 'hugo --source blog --buildDrafts --buildFuture --environment development --baseURL "${{ steps.tf.outputs.url }}"'
 
       - name: Create Azure Static Web Apps config
         run: |
@@ -81,6 +68,6 @@ jobs:
 
       - name: Deploy site
         run: |
-          SWA_CLI_DEPLOYMENT_TOKEN="$(tofu -chdir=infra output -raw blog_api_key)"
+          SWA_CLI_DEPLOYMENT_TOKEN="$(nix-shell shell.nix --run 'tofu -chdir=infra output -raw blog_api_key')"
           export SWA_CLI_DEPLOYMENT_TOKEN
           npx --yes @azure/static-web-apps-cli@2 deploy ./blog/public --env production
