@@ -24,6 +24,9 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
+      - name: Configure Nix path
+        run: echo "NIX_PATH=nixpkgs=$(jq -r '.pins.nixpkgs.url' npins/sources.json)" >> "$GITHUB_ENV"
+
       - name: Build site
         run: nix-shell shell.nix --run 'hugo --source blog --environment production --baseURL "/"'
 

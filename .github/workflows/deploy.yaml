@@ -33,6 +33,9 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
+      - name: Configure Nix path
+        run: echo "NIX_PATH=nixpkgs=$(jq -r '.pins.nixpkgs.url' npins/sources.json)" >> "$GITHUB_ENV"
+
       - name: Deploy infrastructure
         working-directory: infra
         run: |
