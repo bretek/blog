@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          token: ${{ secrets.THEME_SUBMODULE_ACCESS }}
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Build site
+        run: nix-shell shell.nix --run 'hugo --source blog --environment production --baseURL "/"'
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --root-dir "${{ github.workspace }}/blog/public"
+            --accept 100..=103,200..=299,403
+            --exclude-file .lycheeignore
+            './blog/public/**/*.html'
+          fail: true
