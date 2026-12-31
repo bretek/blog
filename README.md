@@ -1,6 +1,6 @@
 # Blog
 
-[![CI/CD](https://gitea.bretek.duckdns.org/bretek/blog/actions/workflows/cd.yml/badge.svg?branch=main)](https://gitea.bretek.duckdns.org/bretek/blog/actions?workflow=deploy.yml)
+[![CI/CD](https://gitea.bretek.duckdns.org/bretek/blog/actions/workflows/deploy.yaml/badge.svg?branch=main)](https://gitea.bretek.duckdns.org/bretek/blog/actions?workflow=deploy.yaml)
 
 Personal blog built with [Hugo](https://gohugo.io/) (`hello-friend-ng` theme) and deployed to an Azure Static Web App (SWA).
 
