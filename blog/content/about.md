@@ -1,9 +1,7 @@
 +++
-date = '2026-05-28T23:06:10+01:00'
+date = '2027-01-01'
 draft = false
 title = 'About'
 +++
 
-I'm a software developer working with a SQL, C#, and TypeScript/Angular stack. I'm most at home in the middle of a data-heavy feature: designing the schema, modelling the queries, writing the service layer, and wiring it up in the UI.
-
-I care about code that's boring in the right way — readable, tested, and easy to change. On this blog I write about the problems I actually hit at work and how I solved them, usually around SQL performance, C# APIs, and Angular front-ends. If that sounds like your kind of thing, have a look around or get in touch.
+I'm a software developer specialising in a SQL/C#/TypeScript stack, but work with many other technologies in my free time. This blog is to showcase and track my hobby projects, which are mostly software but there will be some hardware stuff too. Hopefully what I share will be useful in fixing a problem you're having or be an interesting insight into something new.
