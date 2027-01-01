@@ -50,13 +50,8 @@ jobs:
             tofu apply -input=false prod.tfplan
           '
 
-      - name: Read site URL
-        id: tf
-        working-directory: infra
-        run: echo "url=$(nix-shell ../shell.nix --run 'tofu output -raw site_url')" >> "$GITHUB_OUTPUT"
-
       - name: Build site
-        run: nix-shell shell.nix --run 'hugo --source blog --environment production --baseURL "${{ steps.tf.outputs.url }}"'
+        run: nix-shell shell.nix --run 'hugo --source blog --environment production'
 
       - name: Create Azure Static Web Apps config
         run: |
