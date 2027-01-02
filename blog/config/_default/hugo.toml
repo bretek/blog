@@ -64,7 +64,7 @@ enableRobotsTXT = true
   # Social icons
   [[params.social]]
     name = "email"
-    url  = "mailto:josephmadden999@gmail.com"
+    url  = "mailto:contact@bretek.dev"
 
   [[params.social]]
     name = "github"
